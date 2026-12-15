@@ -428,6 +428,42 @@ footer{background:var(--ink);color:#A9A090;border-top:1px solid #2A261F;padding:
 .gal-item.wide{flex-basis:clamp(300px,44vw,540px)}
 .gal-item.wide .ph{aspect-ratio:3/2;background:#fff}
 .gal-item.wide img{object-fit:contain}
+/* event albums */
+.gal-album{flex:0 0 clamp(280px,40vw,500px);scroll-snap-align:center;position:relative;margin:0;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column}
+.gal-album.tall{flex-basis:clamp(250px,28vw,330px)}
+.gal-album .stack{position:relative;padding:14px 14px 0}
+.gal-album .stack::before,.gal-album .stack::after{content:"";position:absolute;inset:14px 14px 0;background:#fff;border-radius:6px;box-shadow:var(--shadow);transition:transform .35s ease}
+.gal-album .stack::before{transform:rotate(-4deg) translate(-6px,6px)}
+.gal-album .stack::after{transform:rotate(3deg) translate(8px,3px)}
+.gal-album.single .stack::before,.gal-album.single .stack::after{display:none}
+.gal-album .front{position:relative;z-index:1;background:#fff;padding:12px;border-radius:6px;box-shadow:var(--shadow);transition:transform .35s ease,box-shadow .35s ease}
+.gal-album .ph{aspect-ratio:3/2;border-radius:3px;overflow:hidden;background:#fff}
+.gal-album.tall .ph{aspect-ratio:4/5;background:var(--ink-2)}
+.gal-album .ph img{width:100%;height:100%;object-fit:contain;display:block}
+.gal-album.tall .ph img{object-fit:cover}
+.gal-album:hover .front,.gal-album:focus-visible .front{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 26px 50px -20px rgba(14,13,11,.45)}
+.gal-album:hover .stack::before,.gal-album:focus-visible .stack::before{transform:rotate(-7deg) translate(-14px,8px)}
+.gal-album:hover .stack::after,.gal-album:focus-visible .stack::after{transform:rotate(6deg) translate(16px,4px)}
+.gal-album:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:8px}
+.gal-album .badge{position:absolute;top:30px;right:30px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--gold-light);font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:.5rem .75rem;border-radius:999px;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.gal-album .badge svg{width:14px;height:14px}
+.gal-album .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 16px 0}
+.gal-album .meta b{font:italic 500 1.35rem/1.15 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1}
+.gal-album .meta span{font:600 .68rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);text-align:right;white-space:nowrap}
+.gal-album .go{align-self:flex-start;margin:10px 16px 0;font:600 .9rem/1.4 var(--sans);color:var(--ink);border-bottom:2px solid var(--gold);transition:color .2s,border-color .2s}
+.gal-album:hover .go{color:var(--gold-ink)}
+.gal-lb .lb-top{display:flex;justify-content:center;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.gal-lb .lb-title{font:italic 500 1.4rem/1.2 var(--serif);color:var(--paper);font-variation-settings:"SOFT" 100,"WONK" 1}
+.gal-lb .lb-count{font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light)}
+.gal-lb .lb-ph img{max-height:64vh}
+.gal-lb .lb-thumbs{display:flex;gap:8px;justify-content:center;margin-top:16px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
+.gal-lb .lb-thumbs::-webkit-scrollbar{display:none}
+.gal-lb .lb-thumbs button{flex:0 0 auto;width:68px;height:46px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:#fff;opacity:.5;cursor:pointer;transition:opacity .2s,border-color .2s}
+.gal-lb .lb-thumbs button:hover{opacity:.85}
+.gal-lb .lb-thumbs button[aria-current="true"]{border-color:var(--gold-light);opacity:1}
+.gal-lb .lb-thumbs img{width:100%;height:100%;object-fit:cover;display:block;border:0;border-radius:0;max-height:none}
+@media (max-width:640px){.gal-lb .lb-thumbs{justify-content:flex-start}.gal-lb .lb-ph img{max-height:56vh}.gal-album .meta{flex-direction:column;align-items:flex-start;gap:6px}.gal-album .meta span{text-align:left}}
+@media (prefers-reduced-motion:reduce){.gal-album .front,.gal-album .stack::before,.gal-album .stack::after{transition:none}}
 .lb-ph .ph{width:min(80vw,440px);aspect-ratio:4/5;border:10px solid #fff;border-radius:6px;overflow:hidden;margin:0 auto}
 .lb-ph .ph svg{width:100%;height:100%;display:block}
 </style>
@@ -619,7 +655,7 @@ footer{background:var(--ink);color:#A9A090;border-top:1px solid #2A261F;padding:
       <div>
         <span class="eyebrow">Real events</span>
         <h2>Straight from the <em class="gold">booth</em></h2>
-        <p class="lede">Real guests, real prints, real good times. A few favourites from weddings, showers and parties across the GTA.</p>
+        <p class="lede">Real guests, real prints, real good times. Tap an event to flip through its album.</p>
       </div>
       <div class="gal-nav">
         <button class="gal-btn" type="button" data-gal="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -629,17 +665,17 @@ footer{background:var(--ink);color:#A9A090;border-top:1px solid #2A261F;padding:
   </div>
   <div class="gal-track" tabindex="0" aria-label="Client photos, scroll sideways">
 <!-- CLIENT-PHOTOS:START (add new photos below this line, newest first) -->
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-2.jpg" alt="Three-photo black and white print of two friends laughing and blowing kisses, titled Mistletoe and Martinis" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto · Dec 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-3.jpg" alt="Four friends leaning in and smiling together in a black and white photo at a holiday party" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto · Dec 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-1.jpg" alt="Three friends in dark sweaters and a black dress smiling together in a black and white photo at a holiday party" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto · Dec 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-4.jpg" alt="A couple in cream knits posing together in a black and white photo at a holiday party" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto · Dec 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-5.jpg" alt="Two friends with a drink smiling over their shoulders in a black and white photo at a holiday party" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto · Dec 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-5.jpg" alt="Five friends hugging and smiling for the camera at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto · Oct 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-4.jpg" alt="Four guests posing arm in arm in front of a white draped backdrop at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto · Oct 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-3.jpg" alt="Two-photo print of family elders in traditional attire smiling together at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto · Oct 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-1.jpg" alt="Four-photo print of five friends in sunglasses posing and throwing peace signs at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto · Oct 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-2.jpg" alt="A guest in sunglasses and a smiling guest in an orange dress throwing a peace sign at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto · Oct 2026</span></figcaption></figure>
-    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-6.jpg" alt="Three friends embracing and smiling in front of the white draped backdrop at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto · Oct 2026</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-2.jpg" alt="Three-photo black and white print of two friends laughing and blowing kisses, titled Mistletoe and Martinis" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-3.jpg" alt="Four friends leaning in and smiling together in a black and white photo at a holiday party" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-1.jpg" alt="Three friends in dark sweaters and a black dress smiling together in a black and white photo at a holiday party" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-4.jpg" alt="A couple in cream knits posing together in a black and white photo at a holiday party" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-12-mistletoe-and-martinis-5.jpg" alt="Two friends with a drink smiling over their shoulders in a black and white photo at a holiday party" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption><b>Mistletoe &amp; Martinis</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-5.jpg" alt="Five friends hugging and smiling for the camera at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-4.jpg" alt="Four guests posing arm in arm in front of a white draped backdrop at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-3.jpg" alt="Two-photo print of family elders in traditional attire smiling together at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-1.jpg" alt="Four-photo print of five friends in sunglasses posing and throwing peace signs at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-2.jpg" alt="A guest in sunglasses and a smiling guest in an orange dress throwing a peace sign at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto</span></figcaption></figure>
+    <figure class="gal-item wide"><div class="ph"><img src="assets/clients/2026-10-engagement-party-6.jpg" alt="Three friends embracing and smiling in front of the white draped backdrop at an engagement party" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption><b>Engagement party</b><span>Toronto</span></figcaption></figure>
 <!-- CLIENT-PHOTOS:END -->
   </div>
   <div class="wrap gal-foot">
@@ -649,7 +685,7 @@ footer{background:var(--ink);color:#A9A090;border-top:1px solid #2A261F;padding:
   <div class="gal-lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="gal-btn close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <button class="gal-btn prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <figure><div class="lb-ph"></div><figcaption></figcaption></figure>
+    <figure><div class="lb-top"><b class="lb-title"></b><span class="lb-count"></span></div><div class="lb-ph"></div><div class="lb-thumbs" aria-label="Photos in this album"></div></figure>
     <button class="gal-btn next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
@@ -893,13 +929,50 @@ footer{background:var(--ink);color:#A9A090;border-top:1px solid #2A261F;padding:
     });
   });
 
-  // Client photo carousel + viewer
+  // Client photo albums: photos that share a caption form one event album; the first one listed is its cover
   (function(){
     var sec = document.getElementById('gallery'); if (!sec) return;
     var track = sec.querySelector('.gal-track');
-    var items = [].slice.call(track.querySelectorAll('.gal-item'));
-    if (!items.length) { sec.hidden = true; var l = document.querySelectorAll('a[href="#gallery"]'); for (var k=0;k<l.length;k++){ var li=l[k].closest('li'); (li||l[k]).style.display='none'; } return; }
+    var figs = [].slice.call(track.querySelectorAll('.gal-item'));
+    if (!figs.length) { sec.hidden = true; var l = document.querySelectorAll('a[href="#gallery"]'); for (var k=0;k<l.length;k++){ var li=l[k].closest('li'); (li||l[k]).style.display='none'; } return; }
+
+    // group photos into albums by caption
+    var albums = [], byKey = {};
+    figs.forEach(function(f){
+      var cap = f.querySelector('figcaption'), b = cap && cap.querySelector('b'), s = cap && cap.querySelector('span');
+      var title = b ? b.textContent.trim() : '', sub = s ? s.textContent.trim() : '';
+      var key = title + '|' + sub, a = byKey[key];
+      if (!a) { a = byKey[key] = { title: title, sub: sub, photos: [] }; albums.push(a); }
+      var img = f.querySelector('img');
+      if (img) a.photos.push({ src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', wide: f.classList.contains('wide') });
+      f.parentNode.removeChild(f);
+    });
+
+    // build one album card per event
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function stackIcon(){ var s = document.createElementNS(SVGNS,'svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('fill','none'); s.setAttribute('stroke','currentColor'); s.setAttribute('stroke-width','2'); s.setAttribute('stroke-linecap','round'); s.setAttribute('stroke-linejoin','round'); s.setAttribute('aria-hidden','true');
+      var p = document.createElementNS(SVGNS,'path'); p.setAttribute('d','M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2M3 9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'); s.appendChild(p); return s; }
+    var items = albums.map(function(a, i){
+      var n = a.photos.length, cover = a.photos[0] || { src: '', wide: true };
+      var card = el('button', 'gal-album' + (cover.wide ? '' : ' tall') + (n === 1 ? ' single' : ''));
+      card.type = 'button';
+      card.setAttribute('aria-label', 'Open the ' + a.title + ' album, ' + n + (n === 1 ? ' photo' : ' photos'));
+      var stack = el('div', 'stack'), front = el('div', 'front'), ph = el('div', 'ph'), img = document.createElement('img');
+      img.src = cover.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      ph.appendChild(img); front.appendChild(ph); stack.appendChild(front);
+      var badge = el('span', 'badge'); badge.appendChild(stackIcon()); badge.appendChild(document.createTextNode(n + (n === 1 ? ' photo' : ' photos')));
+      stack.appendChild(badge); card.appendChild(stack);
+      var meta = el('div', 'meta'); meta.appendChild(el('b', null, a.title)); meta.appendChild(el('span', null, a.sub)); card.appendChild(meta);
+      card.appendChild(el('span', 'go', 'View album →'));
+      card.addEventListener('click', function(){ open(i, 0); });
+      track.appendChild(card);
+      return card;
+    });
+
+    // carousel of albums
     var prev = sec.querySelector('[data-gal=prev]'), next = sec.querySelector('[data-gal=next]');
+    prev.setAttribute('aria-label','Previous events'); next.setAttribute('aria-label','Next events');
     var dots = sec.querySelector('.gal-dots');
     function step(){ return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : items[0].offsetWidth; }
     function current(){ var mid = track.scrollLeft + track.clientWidth/2, best = 0, d = 1e9;
@@ -907,10 +980,7 @@ footer{background:var(--ink);color:#A9A090;border-top:1px solid #2A261F;padding:
     function go(i){ var it = items[Math.max(0,Math.min(items.length-1,i))];
       track.scrollTo({left: it.offsetLeft - (track.clientWidth - it.offsetWidth)/2}); }
     items.forEach(function(it,i){
-      var b = document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Photo '+(i+1)); b.onclick=function(){go(i);}; dots.appendChild(b);
-      it.tabIndex = 0;
-      it.addEventListener('click', function(){ open(i); });
-      it.addEventListener('keydown', function(e){ if (e.key==='Enter'||e.key===' '){ e.preventDefault(); open(i); } });
+      var b = el('button'); b.type='button'; b.setAttribute('aria-label','Event '+(i+1)+': '+albums[i].title); b.onclick=function(){go(i);}; dots.appendChild(b);
     });
     function sync(){ var c = current(); [].forEach.call(dots.children,function(b,i){ b.setAttribute('aria-current', i===c ? 'true':'false'); });
       prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; }
@@ -918,25 +988,35 @@ footer{background:var(--ink);color:#A9A090;border-top:1px solid #2A261F;padding:
     window.addEventListener('resize', sync);
     prev.onclick = function(){ track.scrollBy({left:-step()}); };
     next.onclick = function(){ track.scrollBy({left:step()}); };
-    // gentle autoplay, paused on interaction or for reduced motion
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, paused = false, timer;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, paused = false;
     ['pointerenter','focusin','touchstart'].forEach(function(ev){ sec.addEventListener(ev, function(){ paused = true; }, {passive:true}); });
     sec.addEventListener('pointerleave', function(){ paused = false; });
-    if (!still && items.length > 2) timer = setInterval(function(){ if (paused || lb.classList.contains('open')) return;
-      if (next.disabled) track.scrollTo({left:0}); else track.scrollBy({left:step()}); }, 4500);
-    // viewer
-    var lb = sec.querySelector('.gal-lb'), lbPh = lb.querySelector('.lb-ph'), lbCap = lb.querySelector('figcaption'), at = 0, last;
-    function show(i){ at = (i + items.length) % items.length; var it = items[at];
-      var img = it.querySelector('img'); lbPh.innerHTML = '';
-      if (img) { var big = new Image(); big.src = img.currentSrc || img.src; big.alt = img.alt; lbPh.appendChild(big); }
-      else { lbPh.appendChild(it.querySelector('.ph').cloneNode(true)); }
-      lbCap.innerHTML = it.querySelector('figcaption') ? it.querySelector('figcaption').innerHTML : ''; }
-    function open(i){ last = document.activeElement; show(i); lb.classList.add('open'); lb.querySelector('.close').focus(); document.body.style.overflow='hidden'; }
+    if (!still && items.length > 2) setInterval(function(){ if (paused || lb.classList.contains('open')) return;
+      if (next.disabled) track.scrollTo({left:0}); else track.scrollBy({left:step()}); }, 5000);
+
+    // album viewer
+    var lb = sec.querySelector('.gal-lb'), lbPh = lb.querySelector('.lb-ph'), lbTitle = lb.querySelector('.lb-title'),
+        lbCount = lb.querySelector('.lb-count'), lbThumbs = lb.querySelector('.lb-thumbs'), album = null, at = 0, last;
+    function show(i){ var ps = album.photos; at = (i + ps.length) % ps.length; var p = ps[at];
+      lbPh.innerHTML = ''; var big = new Image(); big.src = p.src; big.alt = p.alt; lbPh.appendChild(big);
+      lbCount.textContent = (at+1) + ' / ' + ps.length;
+      [].forEach.call(lbThumbs.children, function(b,j){ b.setAttribute('aria-current', j===at ? 'true' : 'false'); if (j===at && b.scrollIntoView) b.scrollIntoView({block:'nearest', inline:'nearest'}); });
+      var multi = ps.length > 1; lb.querySelector('.prev').hidden = !multi; lb.querySelector('.next').hidden = !multi; lbThumbs.hidden = !multi; }
+    function open(ai, pi){ album = albums[ai]; last = document.activeElement;
+      lb.setAttribute('aria-label', album.title + ' album');
+      lbTitle.textContent = album.title + (album.sub ? '  ·  ' + album.sub : '');
+      lbThumbs.innerHTML = '';
+      album.photos.forEach(function(p, j){ var b = el('button'); b.type = 'button'; b.setAttribute('aria-label','Photo '+(j+1)+' of '+album.photos.length);
+        var im = document.createElement('img'); im.src = p.src; im.alt = ''; im.loading = 'lazy'; b.appendChild(im); b.onclick = function(){ show(j); }; lbThumbs.appendChild(b); });
+      lb.classList.add('open'); document.body.style.overflow='hidden'; show(pi || 0); lb.querySelector('.close').focus(); }
     function close(){ lb.classList.remove('open'); document.body.style.overflow=''; if (last) last.focus(); }
     lb.querySelector('.close').onclick = close;
     lb.querySelector('.prev').onclick = function(){ show(at-1); };
     lb.querySelector('.next').onclick = function(){ show(at+1); };
     lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+    var sx = null;
+    lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 45) show(at + (dx < 0 ? 1 : -1)); }, {passive:true});
     document.addEventListener('keydown', function(e){ if (!lb.classList.contains('open')) return;
       if (e.key==='Escape') close(); if (e.key==='ArrowLeft') show(at-1); if (e.key==='ArrowRight') show(at+1); });
     sync();
